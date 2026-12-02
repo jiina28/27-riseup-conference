@@ -342,7 +342,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzkO5AMBzyAaYcGOXhjQulrkuUrkThDLZbIWbTcRVntraAtl6d705hg4boIpmiQBqDevA/exec';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwnctF3be0DIEmuAHp6_FPatBigZXnerRlQDvavPOOzp1wuGu_bl0cC6lnaTpceU2Z26A/exec';
 
     // 개인 폼 제출
     const individualForm = document.getElementById('individualForm');
