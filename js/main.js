@@ -6,33 +6,24 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (pcHeader && speakersSection) {
         const handleHeaderBackground = () => {
-            // speakers 섹션의 상단 위치와 현재 스크롤 위치 비교
             const speakersRect = speakersSection.getBoundingClientRect();
 
-            // 헤더 높이(약 80px)를 고려하여 speakers 섹션이 화면 상단에 도달했을 때 감지
             if (speakersRect.top <= 200) {
-                // 스크롤이 speakers 섹션에 도달했거나 지났을 때: 검은색 배경 + 블러
                 pcHeader.classList.remove("bg-transparent");
                 pcHeader.classList.add("bg-black/90", "backdrop-blur-md", "shadow-lg");
             } else {
-                // 다시 위로 올라와서 Hero section에 있을 때: 투명 배경 복원
                 pcHeader.classList.remove("bg-black/90", "backdrop-blur-md", "shadow-lg");
                 pcHeader.classList.add("bg-transparent");
             }
         };
-
-        // 스크롤 이벤트 리스너 등록
         window.addEventListener("scroll", handleHeaderBackground);
-
-        // 페이지 로드 시 초기 위치 한 번 체크
         handleHeaderBackground();
     }
 });
 
 // D-Day 실시간 카운트다운 기능
 function updateCountdown() {
-    // 수련회 시작 일시: 2027년 2월 17일 00:00:00
-    const targetDate = new Date('2027-02-17T00:00:00');
+    const targetDate = new Date('2027-02-17T12:00:00');
     const now = new Date();
     const diff = targetDate - now;
 
@@ -56,13 +47,11 @@ function updateCountdown() {
     const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
     const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
 
-    // 두 자리 숫자로 표시 (예: 9 -> 09)
     daysEl.textContent = String(days).padStart(2, '0');
     hoursEl.textContent = String(hours).padStart(2, '0');
     minsEl.textContent = String(mins).padStart(2, '0');
 }
 
-// 페이지 로드 시 즉시 실행 및 1초마다 갱신
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
@@ -73,7 +62,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!slider || tabs.length === 0) return;
 
-    // 1. 탭 클릭 시 해당하는 패널로 부드럽게 스크롤
     tabs.forEach((tab) => {
         tab.addEventListener("click", () => {
             const targetId = tab.getAttribute("data-target");
@@ -87,11 +75,9 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     });
-
-    // 2. 좌우 스와이프 시 활성 탭 자동 변경 (IntersectionObserver 사용)
     const observerOptions = {
         root: slider,
-        threshold: 0.6 // 패널이 60% 이상 보일 때 탭 전환
+        threshold: 0.6
     };
 
     const observer = new IntersectionObserver((entries) => {
@@ -158,11 +144,8 @@ regTabBtns.forEach(btn => {
             b.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
         });
 
-        // 클릭한 버튼만 활성 상태(로즈 레드)로 변경
         btn.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
         btn.classList.add('bg-[#6a0607]', 'text-white', 'shadow-sm');
-
-        // 해당 컨텐츠만 보여주고 나머지는 숨김
         regContents.forEach(content => {
             if (content.id === targetId) {
                 content.classList.remove('hidden');
@@ -173,7 +156,6 @@ regTabBtns.forEach(btn => {
     });
 });
 
-// 날짜별 참가비 및 안내 문구 자동 렌더링 함수
 function renderDynamicFee() {
     const feeTextElement = document.getElementById('feeText');
     const feeBadgeElement = document.getElementById('feeBadge');
@@ -181,9 +163,9 @@ function renderDynamicFee() {
     if (!feeTextElement) return;
     const now = new Date();
 
-    const firstEnd = new Date('2027-01-04T23:59:59'); // 1월 4일까지
-    const secondEnd = new Date('2027-01-11T23:59:59');   // 1월 11일까지
-    const lastEnd = new Date('2027-01-18T23:59:59');   // 1월 18일까지
+    const firstEnd = new Date('2027-01-04T23:59:59');
+    const secondEnd = new Date('2027-01-11T23:59:59');
+    const lastEnd = new Date('2027-01-18T23:59:59');
     const badge1 = document.getElementById('feeBadge1');
     const badge2 = document.getElementById('feeBadge2');
     const badge3 = document.getElementById('feeBadge3');
@@ -213,7 +195,6 @@ function renderDynamicFee() {
             feeBadgeElement.className = "inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700";
         }
     } else {
-        // 3단계: 마감 및 현장 등록 기간
         feeTextElement.innerHTML = `1인 <span class="text-rose-600 font-bold">90,000원 (일일등록: 50,000원)</span>`;
         if (feeBadgeElement) {
             feeBadgeElement.innerText = "⚠️ 사전접수가 마감되었습니다";
@@ -224,12 +205,10 @@ function renderDynamicFee() {
 
 document.addEventListener('DOMContentLoaded', function () {
     renderDynamicFee();
-    // 1. Lucide 아이콘 초기화
     if (typeof lucide !== 'undefined') {
         lucide.createIcons();
     }
 
-    // 2. 타임테이블 렌더링 함수 실행
     Object.keys(timetableData).forEach(dayKey => {
         const container = document.getElementById(dayKey);
         if (!container) return;
@@ -262,7 +241,6 @@ document.addEventListener('DOMContentLoaded', function () {
         container.innerHTML = html;
     });
 
-    // 3. 계좌 복사 기능
     const bankAccount = "3333-01-2345678";
     function copyAccount() {
         navigator.clipboard.writeText(bankAccount).then(() => {
@@ -292,7 +270,6 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
 
-    // 5. 프로그램 타임테이블 탭 전환
     const tabBtns = document.querySelectorAll('.tab-btn');
     const tabContents = document.querySelectorAll('.tab-content');
 
@@ -313,7 +290,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // 6. FAQ 아코디언 토글
     document.querySelectorAll('.faq-toggle').forEach(toggle => {
         toggle.addEventListener('click', () => {
             const answer = toggle.nextElementSibling;
@@ -326,7 +302,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // 신청서 폼 탭 전환 기능 (개인 vs 단체)
     const formTabBtns = document.querySelectorAll('.form-tab-btn');
     const formContents = document.querySelectorAll('.form-content');
 
@@ -334,17 +309,14 @@ document.addEventListener('DOMContentLoaded', function () {
         btn.addEventListener('click', () => {
             const targetId = btn.getAttribute('data-target');
 
-            // 버튼 스타일 초기화 (비활성화)
             formTabBtns.forEach(b => {
                 b.classList.remove('bg-[#6a0607]', 'text-white', 'shadow-sm');
                 b.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
             });
 
-            // 클릭된 버튼 활성화
             btn.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
             btn.classList.add('bg-[#6a0607]', 'text-white', 'shadow-sm');
 
-            // 해당 폼 출력
             formContents.forEach(form => {
                 if (form.id === targetId) {
                     form.classList.remove('hidden');
@@ -355,7 +327,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // 2. 모든 전화번호 입력창 자동 하이픈 서식 처리 (.phone-input)
     document.querySelectorAll('.phone-input').forEach(input => {
         input.addEventListener('input', function (e) {
             let val = e.target.value.replace(/[^0-9]/g, '');
@@ -371,8 +342,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // 3. 개인/단체 폼 각각의 Submit 제출 이벤트
-    const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxjfqXXP5dAKGHr1yvtcEd9tQ4YAWgUSLywhNJFdVGqjCyIOBFPBatruzynfW9Yrimbww/exec';
 
     // 개인 폼 제출
     const individualForm = document.getElementById('individualForm');
@@ -385,8 +355,9 @@ document.addEventListener('DOMContentLoaded', function () {
                 phone: document.getElementById('phone').value.trim(),
                 group: document.getElementById('group').value.trim(),
                 gender: document.getElementById('gender').value,
+                department: document.getElementById('department').value,
+                birth: document.getElementById('birth').value.trim(),
                 depositor: document.getElementById('depositor').value.trim(),
-                memo: document.getElementById('memo').value.trim()
             };
             handleFormSubmit(individualForm, formData, 'submitIndividualBtn');
         });
@@ -404,52 +375,46 @@ document.addEventListener('DOMContentLoaded', function () {
                 groupCount: document.getElementById('groupCount').value,
                 groupLeaderPhone: document.getElementById('groupLeaderPhone').value.trim(),
                 groupDepositor: document.getElementById('groupDepositor').value.trim(),
-                groupMemo: document.getElementById('groupMemo').value.trim()
             };
             handleFormSubmit(groupForm, formData, 'submitGroupBtn');
         });
     }
 
-    // 공통 전송 함수
-    function handleFormSubmit(formElement, formData, btnId) {
+    async function handleFormSubmit(formElement, formData, btnId) {
         const btn = document.getElementById(btnId);
-        btn.disabled = true;
-        btn.innerHTML = `접수 중입니다...`;
+        const originalBtnHtml = `<i data-lucide="send" class="w-4 h-4"></i> ${formData.type} 참가 신청하기`;
 
-        if (GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
-            setTimeout(() => {
-                alert(`[테스트 접수 완료]\n유형: ${formData.type}\n신청 완료되었습니다.`);
-                formElement.reset();
-                btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i> ${formData.type} 참가 신청하기`;
-                lucide.createIcons();
-            }, 1000);
-            return;
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = `접수 중입니다...`;
         }
 
-        fetch(GOOGLE_SCRIPT_URL, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(formData)
-        }).then(() => {
+        try {
+            await fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify(formData)
+            });
+
             alert(`${formData.type} 참가 신청이 완료되었습니다!`);
             formElement.reset();
-            btn.disabled = false;
-            btn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i> ${formData.type} 참가 신청하기`;
-            lucide.createIcons();
-        }).catch(err => {
+        } catch (err) {
             console.error(err);
-            alert('신청 중 오류가 발생했습니다.');
-            btn.disabled = false;
-            btn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i> ${formData.type} 참가 신청하기`;
-            lucide.createIcons();
-        });
+            alert('신청 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = originalBtnHtml;
+            }
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
+        }
     }
 });
 
 document.addEventListener("DOMContentLoaded", () => {
-    // 💡 FAQ 컨텐츠 데이터 (여기에 질문과 답변을 추가/수정하면 됩니다)
     const faqData = [
         {
             q: "부분 참석도 가능한가요?",
@@ -462,14 +427,6 @@ document.addEventListener("DOMContentLoaded", () => {
         {
             q: "타지에서 참석합니다. 소개해주실 숙소가 있나요?",
             a: "이요한 회장(010-5522-5391)에게 개별 문의 부탁드립니다."
-        },
-        {
-            q: "분실물을 발견했거나 물건을 잃어버렸을 때 어떻게 해야 하나요?",
-            a: "1층 메인 로비에 위치한 '종합 안내 및 분실물 센터'로 방문해 주시면 확인 도와드리겠습니다."
-        },
-        {
-            q: "의료부스는 어디에 위치해 있나요?",
-            a: "응급 상황 발생 시 대처할 수 있는 의료부스는 1층 로비 안내 데스크 옆에 상시 운영됩니다."
         }
     ];
 
