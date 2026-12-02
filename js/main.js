@@ -342,7 +342,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxjfqXXP5dAKGHr1yvtcEd9tQ4YAWgUSLywhNJFdVGqjCyIOBFPBatruzynfW9Yrimbww/exec';
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzkO5AMBzyAaYcGOXhjQulrkuUrkThDLZbIWbTcRVntraAtl6d705hg4boIpmiQBqDevA/exec';
 
     // 개인 폼 제출
     const individualForm = document.getElementById('individualForm');
@@ -350,7 +350,7 @@ document.addEventListener('DOMContentLoaded', function () {
         individualForm.addEventListener('submit', function (e) {
             e.preventDefault();
             const formData = {
-                type: '개인',
+                type: 'individual',
                 name: document.getElementById('name').value.trim(),
                 phone: document.getElementById('phone').value.trim(),
                 group: document.getElementById('group').value.trim(),
@@ -369,7 +369,7 @@ document.addEventListener('DOMContentLoaded', function () {
         groupForm.addEventListener('submit', function (e) {
             e.preventDefault();
             const formData = {
-                type: '단체',
+                type: 'group',
                 groupOrgName: document.getElementById('groupOrgName').value.trim(),
                 groupLeaderName: document.getElementById('groupLeaderName').value.trim(),
                 groupCount: document.getElementById('groupCount').value,
