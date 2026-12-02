@@ -380,9 +380,35 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
+    function showSubmitModal(message, onClose) {
+        const modal = document.getElementById('submitModal');
+        const msgEl = document.getElementById('submitModalMessage');
+        const closeBtn = document.getElementById('submitModalCloseBtn');
+
+        if (!modal || !msgEl || !closeBtn) {
+            alert(message);
+            if (typeof onClose === 'function') onClose();
+            return;
+        }
+
+        msgEl.textContent = message;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+
+        const handleClose = () => {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            closeBtn.removeEventListener('click', handleClose);
+            if (typeof onClose === 'function') onClose();
+        };
+
+        closeBtn.addEventListener('click', handleClose);
+    }
+
     async function handleFormSubmit(formElement, formData, btnId) {
         const btn = document.getElementById(btnId);
-        const originalBtnHtml = `<i data-lucide="send" class="w-4 h-4"></i> ${formData.type} 참가 신청하기`;
+        const typeLabel = formData.type === 'group' ? '단체' : '개인';
+        const originalBtnHtml = `<i data-lucide="send" class="w-4 h-4"></i> ${typeLabel} 참가 신청하기`;
 
         if (btn) {
             btn.disabled = true;
@@ -397,11 +423,13 @@ document.addEventListener('DOMContentLoaded', function () {
                 body: JSON.stringify(formData)
             });
 
-            alert(`${formData.type} 참가 신청이 완료되었습니다!`);
-            formElement.reset();
+            showSubmitModal(
+                `${typeLabel} 참가 신청이 완료되었습니다!\n가등록비 납부 후 등록이 확정됩니다.`,
+                () => formElement.reset()
+            );
         } catch (err) {
             console.error(err);
-            alert('신청 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+            showSubmitModal('신청 중 오류가 발생했습니다.\n잠시 후 다시 시도해 주세요.');
         } finally {
             if (btn) {
                 btn.disabled = false;
@@ -413,6 +441,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 });
+
 
 document.addEventListener("DOMContentLoaded", () => {
     const faqData = [
