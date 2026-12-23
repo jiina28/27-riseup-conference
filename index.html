@@ -1,676 +1,1087 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
     <title>2027 Rise Up Conference</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
 
     <script src="https://unpkg.com/lucide@latest"></script>
-    <link rel="stylesheet" as="style" crossorigin
-        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    <link
+      rel="stylesheet"
+      as="style"
+      crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
+      rel="stylesheet"
+    />
 
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/style.css" />
 
     <style>
-        .font-times {
-            font-family: 'Times New Roman', Times, serif;
-        }
+      .font-times {
+        font-family: "Times New Roman", Times, serif;
+      }
     </style>
     <script src="./js/main.js" defer></script>
-    <link rel="icon" href="data:,">
+    <link rel="icon" href="data:," />
+  </head>
 
-</head>
-
-<body class="bg-white text-slate-800 antialiased font-sans pb-24">
+  <body class="bg-white text-slate-800 antialiased font-sans pb-24">
     <!--pc 상단 네비게이션-->
     <header
-        class="pc-header hidden md:flex fixed top-0 left-0 right-0 z-50 bg-transparent h-20 items-center justify-between px-12 transition-colors duration-150">
-        <a href="#hero" class="flex items-center">
-            <img src="./img/logo.png" alt="수련회 로고" class="h-[50px] w-auto object-contain drop-shadow-md">
-        </a>
+      class="pc-header hidden md:flex fixed top-0 left-0 right-0 z-50 bg-transparent h-20 items-center justify-between px-12 transition-colors duration-150"
+    >
+      <a href="#hero" class="flex items-center">
+        <img
+          src="./img/logo.png"
+          alt="수련회 로고"
+          class="h-[50px] w-auto object-contain drop-shadow-md"
+        />
+      </a>
 
-        <nav class="flex items-center gap-10 text-base text-sm font-bold text-white drop-shadow-md">
-            <a href="#hero" class="pc-nav">홈</a>
-            <a href="#speakers" class="pc-nav">안내</a>
-            <a href="#program" class="pc-nav">일정</a>
-            <a href="#register" class="pc-nav">등록</a>
-            <a href="#map" class="pc-nav">오시는 길</a>
-            <a href="#faq" class="pc-nav">FAQ</a>
-        </nav>
+      <nav
+        class="flex items-center gap-10 text-sm font-bold text-white drop-shadow-md"
+      >
+        <a href="#hero" class="pc-nav">홈</a>
+        <a href="#speakers" class="pc-nav">안내</a>
+        <a href="#program" class="pc-nav">일정</a>
+        <a href="#register" class="pc-nav">등록</a>
+        <a href="#map" class="pc-nav">오시는 길</a>
+        <a href="#faq" class="pc-nav">FAQ</a>
+      </nav>
     </header>
     <!-- 모바일 헤더 -->
     <header
-        class="fixed top-0 left-0 right-0 z-40 bg-gradient-to-b from-black/60 to-transparent transition-all duration-300">
-        <div class=" mx-auto px-4 h-14 flex items-center justify-between">
-            <a href="#hero" class="md:hidden flex items-center -ml-2">
-                <img src="./img/logo.png" alt="수련회 로고" class="h-[50px] w-auto object-contain">
-            </a>
-        </div>
+      class="fixed top-0 left-0 right-0 z-40 bg-gradient-to-b from-black/60 to-transparent transition-all duration-300"
+    >
+      <div class="mx-auto px-4 h-14 flex items-center justify-between">
+        <a href="#hero" class="md:hidden flex items-center -ml-2">
+          <img
+            src="./img/logo.png"
+            alt="수련회 로고"
+            class="h-[50px] w-auto object-contain"
+          />
+        </a>
+      </div>
     </header>
 
     <!--Hero Section-->
-    <section id="hero"
-        class="relative bg-cover bg-center bg-no-repeat text-white px-5 pt-24 pb-14 overflow-hidden bg-[url('./img/background.png')]">
-        <div class="absolute inset-0 bg-black/40 backdrop-brightness-95 pointer-events-none"></div>
-        <div class="backdrop-blur-md px-3 py-3 text-right shrink-0 shadow-inner ">
-            <p class="countdown-label" id="cd-label">D-Day까지</p>
-            <div class="flex gap-1.5 font-extrabold justify-end">
-                <div class="countdown-unit">
-                    <span class="countdown-num tick" id="cd-days">00</span>
-                    <span class="countdown-lbl">일</span>
-                </div>
-                <span class="countdown-sep">·</span>
-                <div class="countdown-unit">
-                    <span class="countdown-num tick" id="cd-hours">00</span>
-                    <span class="countdown-lbl">시</span>
-                </div>
-                <span class="countdown-sep">·</span>
-                <div class="countdown-unit">
-                    <span class="countdown-num tick" id="cd-mins">00</span>
-                    <span class="countdown-lbl">분</span>
-                </div>
-            </div>
+    <section
+      id="hero"
+      class="relative bg-cover bg-center bg-no-repeat text-white px-5 pt-24 pb-14 overflow-hidden bg-[url('./img/background.png')]"
+    >
+      <div
+        class="absolute inset-0 bg-black/40 backdrop-brightness-95 pointer-events-none"
+      ></div>
+      <div class="backdrop-blur-md px-3 py-3 text-right shrink-0 shadow-inner">
+        <p class="countdown-label" id="cd-label">D-Day까지</p>
+        <div class="flex gap-1.5 font-extrabold justify-end">
+          <div class="countdown-unit">
+            <span class="countdown-num tick" id="cd-days">00</span>
+            <span class="countdown-lbl">일</span>
+          </div>
+          <span class="countdown-sep">·</span>
+          <div class="countdown-unit">
+            <span class="countdown-num tick" id="cd-hours">00</span>
+            <span class="countdown-lbl">시</span>
+          </div>
+          <span class="countdown-sep">·</span>
+          <div class="countdown-unit">
+            <span class="countdown-num tick" id="cd-mins">00</span>
+            <span class="countdown-lbl">분</span>
+          </div>
         </div>
+      </div>
 
-
-        <div class="relative z-10  mx-auto">
-            <div class="flex items-center justify-between gap-4 mb-6">
-                <div class="text-left flex-1">
-                    <h1
-                        class="font-times text-4xl sm:text-5xl font-extrabold tracking-tight mb-2 leading-tight drop-shadow-md">
-                        Nothing, <br />But the Blood of Jesus<br />
-                    </h1>
-                </div>
-            </div>
-            <div class="hero-info">
-                <p class="mob-org">2027.02.17(수)-19(금)<br>in 포항 동부교회</p>
-            </div>
-
+      <div class="relative z-10 mx-auto">
+        <div class="flex items-center justify-between gap-4 mb-6">
+          <div class="text-left flex-1">
+            <h1
+              class="font-times text-4xl sm:text-5xl font-extrabold tracking-tight mb-2 leading-tight drop-shadow-md"
+            >
+              Nothing, <br />But the Blood of Jesus<br />
+            </h1>
+          </div>
         </div>
+        <div class="hero-info">
+          <p class="mob-org">2027.02.17(수)-19(금)<br />in 포항 동부교회</p>
+        </div>
+      </div>
     </section>
 
-
     <main class="max-w-md mx-auto px-4 space-y-10 mt-6">
-        <!-- Speaker section -->
-        <section id="speakers" class="scroll-mt-24 space-y-4">
-            <h2 class="n-heading">
-                <span class="accent">LINE UP</span>
-                섬기는 분들
-            </h2>
+      <!-- Speaker section -->
+      <section id="speakers" class="scroll-mt-24 space-y-4">
+        <h2 class="n-heading">
+          <span class="accent">LINE UP</span>
+          섬기는 분들
+        </h2>
 
-            <div class="block">
-                <div class="n-seg">
-                    <button class="speaker-tab-btn active text-xs md:text-sm py-2"
-                        data-target="messenger">Messenger</button>
-                    <button class="speaker-tab-btn text-xs md:text-sm py-2" data-target="worship">Worship</button>
-                    <button class="speaker-tab-btn text-xs md:text-sm py-2" data-target="artist">Artist</button>
-                    <button class="speaker-tab-btn last text-xs md:text-sm py-2" data-target="special">Special</button>
-                </div>
+        <div class="block">
+          <div class="n-seg grid grid-cols-4 w-full relative z-10">
+            <button
+              class="speaker-tab-btn active py-2 w-full"
+              data-target="messenger"
+            >
+              Messenger
+            </button>
+            <button class="speaker-tab-btn py-2 w-full" data-target="worship">
+              Worship
+            </button>
+            <button class="speaker-tab-btn py-2 w-full" data-target="artist">
+              Artist
+            </button>
+            <button
+              class="speaker-tab-btn last py-2 w-full"
+              data-target="special"
+            >
+              Special
+            </button>
+          </div>
 
-                <div id="speaker-slider"
-                    class="flex overflow-x-auto snap-x snap-mandatory scrollbar-none scroll-smooth">
-                    <div id="messenger"
-                        class="speaker-slide-panel w-full flex-shrink-0 snap-start flex gap-4 py-2 pr-6 overflow-x-auto scrollbar-none">
-                        <div class="speaker-unit shrink-0">
-                            <div class="speaker-img">
-                                <img src="./img/김무열 목사님.png" alt="김무열 목사" class="w-full h-full object-cover">
-                            </div>
-                            <span class="text-xs md:text-sm font-bold text-slate-900">김무열 목사</span>
-                            <span class="text-[11px] md:text-xs text-slate-500">아가파오교회</span>
-                        </div>
-                        <div class="speaker-unit shrink-0">
-                            <div class="speaker-img">
-                                <img src="./img/김준영 대표.jpg" alt="김준영 대표" class="w-full h-full object-cover">
-                            </div>
-                            <span class="text-xs md:text-sm font-bold text-slate-900">김준영 대표</span>
-                            <span class="text-[11px] md:text-xs text-slate-500">제이어스</span>
-                        </div>
-                        <div class="speaker-unit shrink-0">
-                            <div class="speaker-img">
-                                <img src="./img/정이호 목사님.jpg" alt="정이호 목사" class="w-full h-full object-cover">
-                            </div>
-                            <span class="text-xs md:text-sm font-bold text-slate-900">정이호 목사</span>
-                            <span class="text-[11px] md:text-xs text-slate-500">빌라델비아 교회</span>
-                        </div>
-                        <div class="speaker-unit shrink-0">
-                            <div class="speaker-img">
-                                <img src="./img/이창호 목사님.png" alt="이창호 목사" class="w-full h-full object-cover">
-                            </div>
-                            <span class="text-xs md:text-sm font-bold text-slate-900">이창호 목사</span>
-                            <span class="text-[11px] md:text-xs text-slate-500">넘치는 교회</span>
-                        </div>
-                        <div class="speaker-unit shrink-0">
-                            <div class="speaker-img">
-                                <img src="./img/노규석 목사님.jpeg" alt="노규석 목사" class="w-full h-full object-cover">
-                            </div>
-                            <span class="text-xs md:text-sm font-bold text-slate-900">노규석 목사</span>
-                            <span class="text-[11px] md:text-xs text-slate-500">한동대 교목실장</span>
-                        </div>
-                    </div>
-
-                    <div id="worship"
-                        class="speaker-slide-panel w-full flex-shrink-0 snap-start flex gap-4 py-2 pr-6 overflow-x-auto scrollbar-none">
-                        <div class="speaker-unit shrink-0">
-                            <div class="speaker-img">
-                                <img src="./img/아가파오.jpeg" alt="아가파오" class="w-full h-full object-cover">
-                            </div>
-                            <span class="text-xs md:text-sm font-bold text-slate-900">아가파오</span>
-                            <span class="text-[11px] md:text-xs text-center text-slate-500">베드로의 고백, 비밀, <br />주님 무어라
-                                말할까요</span>
-                        </div>
-                        <div class="speaker-unit shrink-0">
-                            <div class="speaker-img">
-                                <img src="./img/Holy United.jpeg" alt="Holy United" class="w-full h-full object-cover">
-                            </div>
-                            <span class="text-xs md:text-sm font-bold text-slate-900">Holy United</span>
-                            <span class="text-[11px] md:text-xs text-slate-500">포항 연합 찬양팀</span>
-                        </div>
-                    </div>
-
-                    <!-- 3. Artist -->
-                    <div id="artist"
-                        class="speaker-slide-panel w-full flex-shrink-0 snap-start flex gap-4 py-2 pr-6 overflow-x-auto scrollbar-none">
-                        <div class="speaker-unit shrink-0">
-                            <div class="speaker-img">
-                                <img src="./img/현지혜 간사.jpg" alt="현지혜 간사" class="w-full h-full object-cover">
-                            </div>
-                            <span class="text-xs md:text-sm font-bold text-slate-900">현지혜 간사</span>
-                            <span class="text-[11px] md:text-xs text-center text-slate-500">제이어스</span>
-                        </div>
-                        <div class="speaker-unit shrink-0">
-                            <div class="speaker-img">
-                                <img src="./img/멘토.jpeg" alt="mentor" class="w-full h-full object-cover">
-                            </div>
-                            <span class="text-xs md:text-sm font-bold text-slate-900">Mentor Crew</span>
-                            <span class="text-[11px] md:text-xs text-slate-500">Street Dance & B-boy</span>
-                        </div>
-                    </div>
-
-                    <!-- 4. Special -->
-                    <div id="special"
-                        class="speaker-slide-panel w-full flex-shrink-0 snap-start flex gap-4 py-2 pr-6 overflow-x-auto scrollbar-none">
-                        <div class="speaker-unit shrink-0">
-                            <div class="speaker-img">
-                                <img src="./img/박성진 총장.jpg" alt="박성진 총장" class="w-full h-full object-cover">
-                            </div>
-                            <span class="text-xs md:text-sm font-bold text-slate-900">박성진 총장</span>
-                            <span class="text-[11px] md:text-xs text-slate-500">한동대학교 총장</span>
-                        </div>
-                        <div class="speaker-unit shrink-0">
-                            <div class="speaker-img">
-                                <img src="./img/김중식 목사님.jpeg" alt="김중식 목사" class="w-full h-full object-cover">
-                            </div>
-                            <span class="text-xs md:text-sm font-bold text-slate-900">김중식 목사</span>
-                            <span class="text-[11px] md:text-xs text-slate-500">포항 중앙침례교회</span>
-                        </div>
-                        <div class="speaker-unit shrink-0">
-                            <div class="speaker-img">
-                                <img src="./img/김영걸 목사님.jpg" alt="김영걸 목사" class="w-full h-full object-cover">
-                            </div>
-                            <span class="text-xs md:text-sm font-bold text-slate-900">김영걸 목사</span>
-                            <span class="text-[11px] md:text-xs text-slate-500">포항 동부교회</span>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-
-        <!-- Program Section -->
-        <section id="program" class="scroll-mt-16 space-y-4 py-4">
-            <h2 class="n-heading">
-                <span class="accent"> SCHEDULE</span>
-                일정
-            </h2>
-
-            <div class="block">
-                <!-- Day Tabs -->
-                <div class="n-seg">
-                    <button class="tab-btn active" data-day="day1">WED 17</button>
-                    <button class="tab-btn" data-day="day2">THU 18</button>
-                    <button class="tab-btn last" data-day="day3">FRI 19</button>
-                </div>
-
-                <!-- Timetable Content -->
-                <div id="day1" class="tab-content space-y-2"></div>
-                <div id="day2" class="tab-content hidden space-y-2"></div>
-                <div id="day3" class="tab-content hidden space-y-2"></div>
-            </div>
-        </section>
-
-
-
-        <div
-            class="space-y-10 md:space-y-0 md:relative md:left-1/2 md:right-1/2 md:-ml-[50vw] md:-mr-[50vw] md:w-screen md:max-w-none md:px-10 lg:px-16 md:grid md:grid-cols-2 md:gap-8 md:items-start">
-
-            <!-- Registration Section -->
-            <section id="register" class="scroll-mt-24 space-y-4 py-4 md:py-0">
-                <h2 class="n-heading">
-                    <span class="accent"> REGISTRATION</span>
-                    등록 안내
-                </h2>
-
-                <div class="bg-white p-5 border border-slate-100 shadow-sm space-y-4 text-sm">
-                    <div>
-                        <h3 class="font-bold text-slate-900 mb-1 flex items-center gap-1.5 text-xs text-amber-600">
-                            <i data-lucide="credit-card" class="w-3.5 h-3.5"></i> 참가비 및 입금 안내 (10인 이상 10% 할인)
-                        </h3>
-                        <p id="feeText" class="text-slate-700 font-medium">참가비를 불러오는 중...</p>
-                        <div class="flex items-center gap-1.5 mt-1.5">
-                            <span id="feeBadge1" class="inline-block px-2 py-0.5 rounded text-[10px] font-bold"></span>
-                            <span id="feeBadge2" class="inline-block px-2 py-0.5 rounded text-[10px] font-bold"></span>
-                            <span id="feeBadge3" class="inline-block px-2 py-0.5 rounded text-[10px] font-bold"></span>
-                        </div>
-
-                        <div class="mt-2.5 bg-slate-50 p-3 border border-slate-100 flex items-center justify-between">
-                            <div>
-                                <p class="text-[11px] text-slate-400">카카오뱅크</p>
-                                <p class="font-semibold text-slate-800 text-xs">7942-08-17169 (예금주: 강혜인)</p>
-                            </div>
-                            <button id="copyBankBtn"
-                                class="bg-[#6a0607] hover:bg-[#310505] active:scale-95 transition-all text-white px-3 py-1.5 text-xs font-semibold flex items-center gap-1">
-                                <i data-lucide="copy" class="w-3 h-3"></i> 복사
-                            </button>
-                        </div>
-                    </div>
-
-                    <hr class="border-dashed border-slate-200">
-
-                    <div class="space-y-2">
-                        <!-- 탭 버튼 영역 (개인 / 단체) -->
-                        <div class="grid grid-cols-2 gap-2">
-                            <button id="individualTab"
-                                class="reg-tab-btn py-2 px-3 text-xs font-bold transition-all bg-[#6a0607] text-white shadow-sm"
-                                data-target="individualContent">
-                                개인 등록 방법
-                            </button>
-                            <button id="groupTab"
-                                class="reg-tab-btn py-2 px-3 text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200"
-                                data-target="groupContent">
-                                단체 등록 방법
-                            </button>
-                        </div>
-
-                        <div id="individualContent"
-                            class="reg-content space-y-2 text-slate-600 text-xs leading-relaxed bg-white p-4 border border-slate-100 shadow-sm">
-                            <p class="font-bold text-slate-800">📌 개인 참가 신청 절차</p>
-                            <div class="space-y-1.5 pt-1">
-                                <p>1. 하단의 <strong class="text-slate-800">개인 참가 신청서</strong> 작성 및 제출</p>
-                                <p>2. 안내된 계좌로 <strong class="text-slate-800">가등록비 1만원</strong> 입금 <br><span
-                                        class="text-rose-600 font-semibold">(신청자와 입금자명 동일하게)</span>
-                                </p>
-                                <p>3. 입금 확인 후 <strong class="text-slate-800">접수 완료 문자 발송</strong></p>
-                                <p>4. 수련회 일주일 전까지 <strong class="text-slate-800">잔액 입금</strong></p>
-                                <p>5. <strong class="text-slate-800">최종 등록 완료</strong></p>
-                            </div>
-                        </div>
-
-                        <div id="groupContent"
-                            class="reg-content hidden space-y-2 text-slate-600 text-xs leading-relaxed bg-white p-4 border border-slate-100 shadow-sm">
-                            <p class="font-bold text-slate-800">📌 단체 참가 신청 절차</p>
-                            <div class="space-y-1.5 pt-1">
-                                <p>1. 대표자가 하단의 <strong class="text-slate-800">단체 참가 신청서</strong> 작성 및 제출</p>
-                                <p>2. 안내된 계좌로 <strong class="text-slate-800"> 1인 당 가등록비 1만원</strong> 입금<br><span
-                                        class="text-rose-600 font-semibold">(대표자와 입금자명 동일하게)</span>
-                                </p>
-                                <p>3. 입금 확인 후 <strong class="text-slate-800">접수 완료 문자 발송</strong></p>
-                                <p>4. 수련회 일주일 전까지 <strong class="text-slate-800">명단 제출 및 잔액 입금</strong></p>
-                                <p>5. <strong class="text-slate-800">최종 등록 완료</strong></p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <hr class="border-dashed border-slate-200">
-                </div>
-            </section>
-
-            <!-- Registration Form Section -->
-            <section id="apply" class="scroll-mt-24 space-y-4">
-                <h2 class="n-heading">
-                    <span class="accent"> APPLY</span>
-                    수련회 참가 신청
-                </h2>
-
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" id="formTabIndividual"
-                        class="form-tab-btn py-2.5 px-3 text-xs font-bold transition-all bg-[#6a0607] text-white shadow-sm flex items-center justify-center gap-1.5"
-                        data-target="individualForm">
-                        <i data-lucide="user" class="w-3.5 h-3.5"></i>
-                        개인 참가 신청
-                    </button>
-                    <button type="button" id="formTabGroup"
-                        class="form-tab-btn py-2.5 px-3 text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center gap-1.5"
-                        data-target="groupForm">
-                        <i data-lucide="users" class="w-3.5 h-3.5"></i>
-                        단체 참가 신청
-                    </button>
-                </div>
-
-                <form id="individualForm" class="form-content bg-white p-5 border border-slate-100 shadow-sm space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">성명 <span
-                                class="text-rose-500">*</span></label>
-                        <input type="text" id="name" required
-                            class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all">
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">소속 (교회/학교) <span
-                                    class="text-rose-500">*</span></label>
-                            <input type="text" id="group" required placeholder="예: 포항동부교회"
-                                class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">소속 부서 <span
-                                    class="text-rose-500">*</span></label>
-                            <select id="department" required
-                                class="appearance-none w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all bg-white">
-                                <option value="">선택</option>
-                                <option value="중등부">중등부</option>
-                                <option value="고등부">고등부</option>
-                                <option value="청년부">청년부</option>
-                                <option value="장년부">장년부</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">성별 <span
-                                    class="text-rose-500">*</span></label>
-                            <select id="gender" required
-                                class="appearance-none w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all bg-white">
-                                <option value="">선택</option>
-                                <option value="남">남</option>
-                                <option value="여">여</option>
-                            </select>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">생년월일 <span
-                                    class="text-rose-500">*</span></label>
-                            <input type="text" id="birth" required placeholder="예: 20260101"
-                                class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all">
-                        </div>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">연락처 <span
-                                class="text-rose-500">*</span></label>
-                        <input type="tel" id="phone" inputmode="numeric" required placeholder="숫자만 입력" maxlength="13"
-                            class="phone-input w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">입금자명 </label>
-                        <input type="text" id="depositor" placeholder="신청자와 다를 경우 기재"
-                            class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all">
-                    </div>
-
-                    <button type="submit" id="submitIndividualBtn"
-                        class="w-full py-3.5 bg-[#6a0607] hover:bg-[#310505] active:scale-[0.99] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
-                        <i data-lucide="send" class="w-4 h-4"></i>
-                        개인 참가 신청하기
-                    </button>
-                </form>
-
-                <form id="groupForm"
-                    class="form-content hidden bg-white p-5 border border-slate-100 shadow-sm space-y-4">
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">교회 / 단체명 <span
-                                class="text-rose-500">*</span></label>
-                        <input type="text" id="groupOrgName" required placeholder="예: 포항동부교회 청년부"
-                            class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all">
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">대표자 성명 <span
-                                    class="text-rose-500">*</span></label>
-                            <input type="text" id="groupLeaderName" required placeholder="예: OOO 목사/회장"
-                                class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">가등록 인원 <span
-                                    class="text-rose-500">*</span></label>
-                            <input type="number" id="groupCount" min="2" required placeholder="예: 15"
-                                class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all">
-                        </div>
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">대표자 연락처 <span
-                                class="text-rose-500">*</span></label>
-                        <input type="tel" id="groupLeaderPhone" inputmode="numeric" required placeholder="숫자만 입력"
-                            maxlength="13"
-                            class="phone-input w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all">
-                    </div>
-
-                    <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">입금자명</label>
-                        <input type="text" id="groupDepositor" placeholder="대표자와 다를 경우 기재"
-                            class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all">
-                    </div>
-
-                    <button type="submit" id="submitGroupBtn"
-                        class="w-full py-3.5 bg-[#6a0607] hover:bg-[#310505] active:scale-[0.99] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2">
-                        <i data-lucide="send" class="w-4 h-4"></i>
-                        단체 참가 신청하기
-                    </button>
-                </form>
-            </section>
-
-        </div>
-
-
-        <section id="map" class="scroll-mt-24 relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-            <div class="max-w-4xl mx-auto px-5 mb-6">
-                <h2 class="n-heading text-lg md:text-2xl ">
-                    <span class="accent">LOCATION</span>
-                    오시는 길
-                </h2>
-            </div>
+          <div id="speaker-slider" class="relative w-full">
             <div
-                class="w-full bg-white border-y border-slate-200 grid grid-cols-1 md:grid-cols-[7fr_5fr] md:min-h-[760px]">
-                <div class="relative w-full min-h-[360px] md:min-h-full bg-slate-100">
-                    <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x3567017b8499f9b9%3A0xf236ec5b6c7d04bd!2z64-Z67aA6rWQ7ZqM!5e0!3m2!1sko!2skr!4v1793456309909!5m2!1sko!2skr"
-                        class="absolute inset-0 w-full h-full border-0" allowfullscreen="" loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade" title="포항동부교회 지도">
-                    </iframe>
+              id="messenger"
+              class="speaker-slide-panel flex gap-4 py-2 pr-6 overflow-x-auto scrollbar-none"
+            >
+              <div class="speaker-unit shrink-0">
+                <div class="speaker-img">
+                  <img
+                    src="./img/김무열 목사님.png"
+                    alt="김무열 목사"
+                    class="w-full h-full object-cover"
+                  />
                 </div>
+                <span class="text-xs md:text-sm font-bold text-slate-900"
+                  >김무열 목사</span
+                >
+                <span class="text-[11px] md:text-xs text-slate-500"
+                  >아가파오교회</span
+                >
+              </div>
+              <div class="speaker-unit shrink-0">
+                <div class="speaker-img">
+                  <img
+                    src="./img/김준영 대표.jpg"
+                    alt="김준영 대표"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <span class="text-xs md:text-sm font-bold text-slate-900"
+                  >김준영 대표</span
+                >
+                <span class="text-[11px] md:text-xs text-slate-500"
+                  >제이어스</span
+                >
+              </div>
+              <div class="speaker-unit shrink-0">
+                <div class="speaker-img">
+                  <img
+                    src="./img/정이호 목사님.jpg"
+                    alt="정이호 목사"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <span class="text-xs md:text-sm font-bold text-slate-900"
+                  >정이호 목사</span
+                >
+                <span class="text-[11px] md:text-xs text-slate-500"
+                  >빌라델비아 교회</span
+                >
+              </div>
+              <div class="speaker-unit shrink-0">
+                <div class="speaker-img">
+                  <img
+                    src="./img/이창호 목사님.png"
+                    alt="이창호 목사"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <span class="text-xs md:text-sm font-bold text-slate-900"
+                  >이창호 목사</span
+                >
+                <span class="text-[11px] md:text-xs text-slate-500"
+                  >넘치는 교회</span
+                >
+              </div>
+              <div class="speaker-unit shrink-0">
+                <div class="speaker-img">
+                  <img
+                    src="./img/노규석 목사님.jpeg"
+                    alt="노규석 목사"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <span class="text-xs md:text-sm font-bold text-slate-900"
+                  >노규석 목사</span
+                >
+                <span class="text-[11px] md:text-xs text-slate-500"
+                  >한동대 교목실장</span
+                >
+              </div>
+            </div>
 
-                <div class="p-8 md:p-14 lg:p-16 flex flex-col justify-center space-y-8 bg-white">
+            <div
+              id="worship"
+              class="speaker-slide-panel hidden flex gap-4 py-2 pr-6 overflow-x-auto scrollbar-none"
+            >
+              <div class="speaker-unit shrink-0">
+                <div class="speaker-img">
+                  <img
+                    src="./img/아가파오.jpeg"
+                    alt="아가파오"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <span class="text-xs md:text-sm font-bold text-slate-900"
+                  >아가파오</span
+                >
+                <span class="text-[11px] md:text-xs text-center text-slate-500"
+                  >베드로의 고백, 비밀, <br />주님 무어라 말할까요</span
+                >
+              </div>
+              <div class="speaker-unit shrink-0">
+                <div class="speaker-img">
+                  <img
+                    src="./img/Holy United.jpeg"
+                    alt="Holy United"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <span class="text-xs md:text-sm font-bold text-slate-900"
+                  >Holy United</span
+                >
+                <span class="text-[11px] md:text-xs text-slate-500"
+                  >포항 연합 찬양팀</span
+                >
+              </div>
+            </div>
+
+            <!-- 3. Artist -->
+            <div
+              id="artist"
+              class="speaker-slide-panel hidden flex gap-4 py-2 pr-6 overflow-x-auto scrollbar-none"
+            >
+              <div class="speaker-unit shrink-0">
+                <div class="speaker-img">
+                  <img
+                    src="./img/현지혜 간사.jpg"
+                    alt="현지혜 간사"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <span class="text-xs md:text-sm font-bold text-slate-900"
+                  >현지혜 간사</span
+                >
+                <span class="text-[11px] md:text-xs text-center text-slate-500"
+                  >제이어스</span
+                >
+              </div>
+              <div class="speaker-unit shrink-0">
+                <div class="speaker-img">
+                  <img
+                    src="./img/멘토.jpeg"
+                    alt="mentor"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <span class="text-xs md:text-sm font-bold text-slate-900"
+                  >Mentor Crew</span
+                >
+                <span class="text-[11px] md:text-xs text-slate-500"
+                  >Street Dance & B-boy</span
+                >
+              </div>
+            </div>
+
+            <!-- 4. Special -->
+            <div
+              id="special"
+              class="speaker-slide-panel hidden flex gap-4 py-2 pr-6 overflow-x-auto scrollbar-none"
+            >
+              <div class="speaker-unit shrink-0">
+                <div class="speaker-img">
+                  <img
+                    src="./img/박성진 총장.jpg"
+                    alt="박성진 총장"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <span class="text-xs md:text-sm font-bold text-slate-900"
+                  >박성진 총장</span
+                >
+                <span class="text-[11px] md:text-xs text-slate-500"
+                  >한동대학교 총장</span
+                >
+              </div>
+              <div class="speaker-unit shrink-0">
+                <div class="speaker-img">
+                  <img
+                    src="./img/김중식 목사님.jpeg"
+                    alt="김중식 목사"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <span class="text-xs md:text-sm font-bold text-slate-900"
+                  >김중식 목사</span
+                >
+                <span class="text-[11px] md:text-xs text-slate-500"
+                  >포항 중앙침례교회</span
+                >
+              </div>
+              <div class="speaker-unit shrink-0">
+                <div class="speaker-img">
+                  <img
+                    src="./img/김영걸 목사님.jpg"
+                    alt="김영걸 목사"
+                    class="w-full h-full object-cover"
+                  />
+                </div>
+                <span class="text-xs md:text-sm font-bold text-slate-900"
+                  >김영걸 목사</span
+                >
+                <span class="text-[11px] md:text-xs text-slate-500"
+                  >포항 동부교회</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Program Section -->
+      <section id="program" class="scroll-mt-16 space-y-4 py-4">
+        <h2 class="n-heading">
+          <span class="accent"> SCHEDULE</span>
+          일정
+        </h2>
+
+        <div class="block">
+          <!-- Day Tabs -->
+          <div class="n-seg">
+            <button class="tab-btn active" data-day="day1">WED 17</button>
+            <button class="tab-btn" data-day="day2">THU 18</button>
+            <button class="tab-btn last" data-day="day3">FRI 19</button>
+          </div>
+
+          <!-- Timetable Content -->
+          <div id="day1" class="tab-content space-y-2"></div>
+          <div id="day2" class="tab-content hidden space-y-2"></div>
+          <div id="day3" class="tab-content hidden space-y-2"></div>
+        </div>
+      </section>
+
+      <div
+        class="space-y-10 md:space-y-0 md:relative md:left-1/2 md:right-1/2 md:-ml-[50vw] md:-mr-[50vw] md:w-screen md:max-w-none md:px-10 lg:px-16 md:grid md:grid-cols-2 md:gap-8 md:items-start"
+      >
+        <!-- Registration Section -->
+        <section id="register" class="scroll-mt-24 space-y-4 py-4 md:py-0">
+          <h2 class="n-heading">
+            <span class="accent"> REGISTRATION</span>
+            등록 안내
+          </h2>
+
+          <div
+            class="bg-white p-5 border border-slate-100 shadow-sm space-y-4 text-sm"
+          >
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <h3
+                  class="font-bold text-slate-900 flex items-center gap-1.5 text-xs text-amber-600"
+                >
+                  <i data-lucide="credit-card" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span>참가비 및 입금 안내 (10인 이상 10% 할인)</span>
+                </h3>
+                <button
+                  type="button"
+                  id="openFeeModalBtn"
+                  class="shrink-0 whitespace-nowrap px-2.5 py-1 text-[11px] font-bold text-[#ffffff] bg-[#6a0607] hover:bg-[#310505] hover:text-white transition-colors"
+                >
+                  등록비 상세안내
+                </button>
+              </div>
+
+              <p id="feeText" class="text-slate-700 font-medium">
+                참가비를 불러오는 중...
+              </p>
+              <div class="flex items-center gap-1.5 mt-1.5">
+                <span
+                  id="feeBadge1"
+                  class="inline-block px-2 py-0.5 rounded text-[10px] font-bold"
+                ></span>
+                <span
+                  id="feeBadge2"
+                  class="inline-block px-2 py-0.5 rounded text-[10px] font-bold"
+                ></span>
+                <span
+                  id="feeBadge3"
+                  class="inline-block px-2 py-0.5 rounded text-[10px] font-bold"
+                ></span>
+              </div>
+
+              <div
+                class="mt-2.5 bg-slate-50 p-3 border border-slate-100 flex items-center justify-between"
+              >
+                <div>
+                  <p class="text-[11px] text-slate-400">카카오뱅크</p>
+                  <p class="font-semibold text-slate-800 text-xs">
+                    7942-08-17169 (예금주: 강혜인)
+                  </p>
+                </div>
+                <button
+                  id="copyBankBtn"
+                  class="bg-[#6a0607] hover:bg-[#310505] active:scale-95 transition-all text-white px-3 py-1.5 text-xs font-semibold flex items-center gap-1"
+                >
+                  <i data-lucide="copy" class="w-3 h-3"></i> 복사
+                </button>
+              </div>
+            </div>
+
+            <hr class="border-dashed border-slate-200" />
+
+            <div class="space-y-2">
+              <!-- 탭 버튼 영역 (개인 / 단체) -->
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  id="individualTab"
+                  class="reg-tab-btn py-2 px-3 text-xs font-bold transition-all bg-[#6a0607] text-white shadow-sm"
+                  data-target="individualContent"
+                >
+                  개인 등록 방법
+                </button>
+                <button
+                  id="groupTab"
+                  class="reg-tab-btn py-2 px-3 text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  data-target="groupContent"
+                >
+                  단체 등록 방법
+                </button>
+              </div>
+
+              <div
+                id="individualContent"
+                class="reg-content space-y-2 text-slate-600 text-xs leading-relaxed bg-white p-4 border border-slate-100 shadow-sm"
+              >
+                <p class="font-bold text-slate-800">📌 개인 참가 신청 절차</p>
+                <div class="space-y-1.5 pt-1">
+                  <p>
+                    1. 하단의
+                    <strong class="text-slate-800">개인 참가 신청서</strong>
+                    작성 및 제출
+                  </p>
+                  <p>
+                    2. 안내된 계좌로
+                    <strong class="text-slate-800">가등록비 1만원</strong> 입금
+                    <br /><span class="text-rose-600 font-semibold"
+                      >(신청자와 입금자명 동일하게)</span
+                    >
+                  </p>
+                  <p>
+                    3. 입금 확인 후
+                    <strong class="text-slate-800">접수 완료 문자 발송</strong>
+                  </p>
+                  <p>
+                    4. 수련회 일주일 전까지
+                    <strong class="text-slate-800">잔액 입금</strong>
+                  </p>
+                  <p>
+                    5. <strong class="text-slate-800">최종 등록 완료</strong>
+                  </p>
+                </div>
+              </div>
+
+              <div
+                id="groupContent"
+                class="reg-content hidden space-y-2 text-slate-600 text-xs leading-relaxed bg-white p-4 border border-slate-100 shadow-sm"
+              >
+                <p class="font-bold text-slate-800">📌 단체 참가 신청 절차</p>
+                <div class="space-y-1.5 pt-1">
+                  <p>
+                    1. 대표자가 하단의
+                    <strong class="text-slate-800">단체 참가 신청서</strong>
+                    작성 및 제출
+                  </p>
+                  <p>
+                    2. 안내된 계좌로
+                    <strong class="text-slate-800">
+                      1인 당 가등록비 1만원</strong
+                    >
+                    입금<br /><span class="text-rose-600 font-semibold"
+                      >(대표자와 입금자명 동일하게)</span
+                    >
+                  </p>
+                  <p>
+                    3. 입금 확인 후
+                    <strong class="text-slate-800">접수 완료 문자 발송</strong>
+                  </p>
+                  <p>
+                    4. 수련회 일주일 전까지
+                    <strong class="text-slate-800"
+                      >명단 제출 및 잔액 입금</strong
+                    >
+                  </p>
+                  <p>
+                    5. <strong class="text-slate-800">최종 등록 완료</strong>
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <hr class="border-dashed border-slate-200" />
+          </div>
+        </section>
+
+        <!-- Registration Form Section -->
+        <section id="apply" class="scroll-mt-24 space-y-4">
+          <h2 class="n-heading">
+            <span class="accent"> APPLY</span>
+            수련회 참가 신청
+          </h2>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              id="formTabIndividual"
+              class="form-tab-btn py-2.5 px-3 text-xs font-bold transition-all bg-[#6a0607] text-white shadow-sm flex items-center justify-center gap-1.5"
+              data-target="individualForm"
+            >
+              <i data-lucide="user" class="w-3.5 h-3.5"></i>
+              개인 참가 신청
+            </button>
+            <button
+              type="button"
+              id="formTabGroup"
+              class="form-tab-btn py-2.5 px-3 text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center justify-center gap-1.5"
+              data-target="groupForm"
+            >
+              <i data-lucide="users" class="w-3.5 h-3.5"></i>
+              단체 참가 신청
+            </button>
+          </div>
+
+          <form
+            id="individualForm"
+            class="form-content bg-white p-5 border border-slate-100 shadow-sm space-y-4"
+          >
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1"
+                >성명 <span class="text-rose-500">*</span></label
+              >
+              <input
+                type="text"
+                id="name"
+                required
+                class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1"
+                  >소속 (교회/학교) <span class="text-rose-500">*</span></label
+                >
+                <input
+                  type="text"
+                  id="group"
+                  required
+                  placeholder="예: 포항동부교회"
+                  class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all"
+                />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1"
+                  >소속 부서 <span class="text-rose-500">*</span></label
+                >
+                <select
+                  id="department"
+                  required
+                  class="appearance-none w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all bg-white"
+                >
+                  <option value="">선택</option>
+                  <option value="중등부">중등부</option>
+                  <option value="고등부">고등부</option>
+                  <option value="청년부">청년부</option>
+                  <option value="장년부">장년부</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1"
+                  >성별 <span class="text-rose-500">*</span></label
+                >
+                <select
+                  id="gender"
+                  required
+                  class="appearance-none w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all bg-white"
+                >
+                  <option value="">선택</option>
+                  <option value="남">남</option>
+                  <option value="여">여</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1"
+                  >생년월일 <span class="text-rose-500">*</span></label
+                >
+                <input
+                  type="text"
+                  id="birth"
+                  required
+                  placeholder="예: 20260101"
+                  class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1"
+                >참석 일수 <span class="text-rose-500">*</span></label
+              >
+              <input
+                type="text"
+                id="days"
+                required
+                placeholder="예: 전체참석 / 부분참석(17,18) / 저녁참석(18,19)"
+                class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1"
+                >연락처 <span class="text-rose-500">*</span></label
+              >
+              <input
+                type="tel"
+                id="phone"
+                inputmode="numeric"
+                required
+                placeholder="숫자만 입력"
+                maxlength="13"
+                class="phone-input w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1"
+                >입금자명
+              </label>
+              <input
+                type="text"
+                id="depositor"
+                placeholder="신청자와 다를 경우 기재"
+                class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all"
+              />
+            </div>
+
+            <button
+              type="submit"
+              id="submitIndividualBtn"
+              class="w-full py-3.5 bg-[#6a0607] hover:bg-[#310505] active:scale-[0.99] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+            >
+              <i data-lucide="send" class="w-4 h-4"></i>
+              개인 참가 신청하기
+            </button>
+          </form>
+
+          <form
+            id="groupForm"
+            class="form-content hidden bg-white p-5 border border-slate-100 shadow-sm space-y-4"
+          >
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1"
+                >교회 / 단체명 <span class="text-rose-500">*</span></label
+              >
+              <input
+                type="text"
+                id="groupOrgName"
+                required
+                placeholder="예: 포항동부교회 청년부"
+                class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all"
+              />
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1"
+                  >대표자 성명 <span class="text-rose-500">*</span></label
+                >
+                <input
+                  type="text"
+                  id="groupLeaderName"
+                  required
+                  placeholder="예: OOO 목사/회장"
+                  class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1"
+                  >가등록 인원 <span class="text-rose-500">*</span></label
+                >
+                <input
+                  type="number"
+                  id="groupCount"
+                  min="2"
+                  required
+                  placeholder="예: 15"
+                  class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1"
+                >대표자 연락처 <span class="text-rose-500">*</span></label
+              >
+              <input
+                type="tel"
+                id="groupLeaderPhone"
+                inputmode="numeric"
+                required
+                placeholder="숫자만 입력"
+                maxlength="13"
+                class="phone-input w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all"
+              />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1"
+                >입금자명</label
+              >
+              <input
+                type="text"
+                id="groupDepositor"
+                placeholder="대표자와 다를 경우 기재"
+                class="w-full px-3.5 py-2.5 border border-slate-200 text-sm focus:outline-none focus:border-[#6a0607] focus:ring-1 focus:ring-[#6a0607] transition-all"
+              />
+            </div>
+
+            <button
+              type="submit"
+              id="submitGroupBtn"
+              class="w-full py-3.5 bg-[#6a0607] hover:bg-[#310505] active:scale-[0.99] text-white font-bold text-sm shadow-md transition-all flex items-center justify-center gap-2"
+            >
+              <i data-lucide="send" class="w-4 h-4"></i>
+              단체 참가 신청하기
+            </button>
+          </form>
+        </section>
+      </div>
+
+      <section
+        id="map"
+        class="scroll-mt-24 relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]"
+      >
+        <div class="max-w-4xl mx-auto px-5 mb-6">
+          <h2 class="n-heading text-lg md:text-2xl">
+            <span class="accent">LOCATION</span>
+            오시는 길
+          </h2>
+        </div>
+        <div
+          class="w-full bg-white border-y border-slate-200 grid grid-cols-1 md:grid-cols-[7fr_5fr] md:min-h-[760px]"
+        >
+          <div class="relative w-full min-h-[360px] md:min-h-full bg-slate-100">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m5!3m3!1m2!1s0x3567017b8499f9b9%3A0xf236ec5b6c7d04bd!2z64-Z67aA6rWQ7ZqM!5e0!3m2!1sko!2skr!4v1793456309909!5m2!1sko!2skr"
+              class="absolute inset-0 w-full h-full border-0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="포항동부교회 지도"
+            >
+            </iframe>
+          </div>
+
+          <div
+            class="p-8 md:p-14 lg:p-16 flex flex-col justify-center space-y-8 bg-white"
+          >
+            <div>
+              <h3
+                class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight"
+              >
+                포항 동부교회
+              </h3>
+              <p class="text-sm text-slate-500 mt-1.5">
+                경상북도 포항시 북구 중앙로 332 (덕산동)
+              </p>
+
+              <ol class="mt-8 space-y-5 border-t border-slate-100 pt-7">
+                <li class="flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3.5">
+                    <span
+                      class="w-7 h-7 rounded-full bg-rose-50 text-[#6a0607] font-extrabold text-xs flex items-center justify-center shrink-0"
+                      >1</span
+                    >
                     <div>
-                        <h3 class="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight">포항 동부교회</h3>
-                        <p class="text-sm text-slate-500 mt-1.5">경상북도 포항시 북구 중앙로 332 (덕산동)</p>
-
-                        <ol class="mt-8 space-y-5 border-t border-slate-100 pt-7">
-                            <li class="flex items-center justify-between gap-4">
-                                <div class="flex items-center gap-3.5">
-                                    <span
-                                        class="w-7 h-7 rounded-full bg-rose-50 text-[#6a0607] font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
-                                    <div>
-                                        <p class="text-sm md:text-base font-bold text-slate-800">포항역(KTX) / 시외버스터미널</p>
-                                        <p class="text-xs text-slate-500 mt-0.5">택시 및 시내버스 이용</p>
-                                    </div>
-                                </div>
-                                <span
-                                    class="text-xs font-bold text-[#6a0607] bg-rose-50 px-3 py-1.5 rounded-md shrink-0">약
-                                    10분</span>
-                            </li>
-
-                            <li class="flex items-center justify-between gap-4">
-                                <div class="flex items-center gap-3.5">
-                                    <span
-                                        class="w-7 h-7 rounded-full bg-rose-50 text-[#6a0607] font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
-                                    <div>
-                                        <p class="text-sm md:text-base font-bold text-slate-800">주차 안내</p>
-                                        <p class="text-xs text-slate-500 mt-0.5">교회 내 전용 주차장 이용 가능</p>
-                                    </div>
-                                </div>
-                                <span
-                                    class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-md shrink-0">지하
-                                    1,2층</span>
-                            </li>
-
-                            <li class="flex items-center justify-between gap-4">
-                                <div class="flex items-center gap-3.5">
-                                    <span
-                                        class="w-7 h-7 rounded-full bg-rose-50 text-[#6a0607] font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
-                                    <div>
-                                        <p class="text-sm md:text-base font-bold text-slate-800">현장 등록 데스크</p>
-                                        <p class="text-xs text-slate-500 mt-0.5">본당 1층 로비 안내 데스크</p>
-                                    </div>
-                                </div>
-                                <span
-                                    class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-md shrink-0">12:00
-                                    ~</span>
-                            </li>
-                        </ol>
+                      <p class="text-sm md:text-base font-bold text-slate-800">
+                        포항역(KTX) / 시외버스터미널
+                      </p>
+                      <p class="text-xs text-slate-500 mt-0.5">
+                        택시 및 시내버스 이용
+                      </p>
                     </div>
+                  </div>
+                  <span
+                    class="text-xs font-bold text-[#6a0607] bg-rose-50 px-3 py-1.5 rounded-md shrink-0"
+                    >약 10분</span
+                  >
+                </li>
 
-                    <div class="space-y-3 pt-2">
-                        <div class="grid grid-cols-2 gap-2.5">
-                            <a href="https://naver.me/xs3SkY60" target="_blank" rel="noopener"
-                                class="flex items-center justify-center gap-1.5 py-3.5 px-4 bg-emerald-50 text-emerald-700 text-xs md:text-sm font-bold rounded-xl hover:bg-emerald-100 transition-colors">
-                                <i data-lucide="navigation" class="w-4 h-4"></i> 네이버 지도
-                            </a>
-                            <a href="https://place.map.kakao.com/9514421" target="_blank" rel="noopener"
-                                class="flex items-center justify-center gap-1.5 py-3.5 px-4 bg-yellow-50 text-yellow-800 text-xs md:text-sm font-bold rounded-xl hover:bg-yellow-100 transition-colors">
-                                <i data-lucide="map-pin" class="w-4 h-4"></i> 카카오 맵
-                            </a>
-                        </div>
-                        <button type="button" id="copyAddrBtn"
-                            class="w-full py-3.5 px-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs md:text-sm font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm">
-                            <i data-lucide="copy" class="w-4 h-4"></i> 도로명 주소 복사하기
-                        </button>
+                <li class="flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3.5">
+                    <span
+                      class="w-7 h-7 rounded-full bg-rose-50 text-[#6a0607] font-extrabold text-xs flex items-center justify-center shrink-0"
+                      >2</span
+                    >
+                    <div>
+                      <p class="text-sm md:text-base font-bold text-slate-800">
+                        주차 안내
+                      </p>
+                      <p class="text-xs text-slate-500 mt-0.5">
+                        교회 내 전용 주차장 이용 가능
+                      </p>
                     </div>
-                </div>
+                  </div>
+                  <span
+                    class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-md shrink-0"
+                    >지하 1,2층</span
+                  >
+                </li>
 
+                <li class="flex items-center justify-between gap-4">
+                  <div class="flex items-center gap-3.5">
+                    <span
+                      class="w-7 h-7 rounded-full bg-rose-50 text-[#6a0607] font-extrabold text-xs flex items-center justify-center shrink-0"
+                      >3</span
+                    >
+                    <div>
+                      <p class="text-sm md:text-base font-bold text-slate-800">
+                        현장 등록 데스크
+                      </p>
+                      <p class="text-xs text-slate-500 mt-0.5">
+                        본당 1층 로비 안내 데스크
+                      </p>
+                    </div>
+                  </div>
+                  <span
+                    class="text-xs font-bold text-slate-600 bg-slate-100 px-3 py-1.5 rounded-md shrink-0"
+                    >12:00 ~</span
+                  >
+                </li>
+              </ol>
             </div>
-        </section>
 
-        <!-- FAQ & Contact Section -->
-        <section id="faq"
-            class="scroll-mt-24 relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] py-12 md:py-20 bg-white border-t border-slate-200/80">
-            <div class="max-w-7xl mx-auto px-6 md:px-12">
-                <div class="grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-12 lg:gap-20 items-start">
-
-                    <div class="space-y-6">
-                        <div>
-                            <h2 class="n-heading text-lg md:text-2xl">
-                                <span class="accent">FAQ</span>
-                                자주 묻는 질문
-                            </h2>
-                        </div>
-
-                        <div id="faq-list" class="space-y-3"></div>
-                    </div>
-
-                    <div class="space-y-6 lg:sticky lg:top-28">
-                        <div>
-                            <h2 class="n-heading text-lg md:text-2xl ">
-                                <span class="accent">CONTACT</span>
-                                문의
-                            </h2>
-                        </div>
-
-                        <div
-                            class="bg-[#6a0607] text-white p-8 md:p-10 border-3xl shadow-xl space-y-6 relative overflow-hidden">
-                            <p class="text-sm md:text-base font-bold text-slate-200 leading-relaxed">
-                                컨퍼런스 관련 문의는 아래로 연락주세요.
-                            </p>
-
-                            <div class="space-y-4 pt-2">
-                                <div>
-                                    <span
-                                        class="block text-[11px] font-bold text-white uppercase tracking-widest mb-1">EMAIL
-                                        INQUIRY</span>
-                                    <a href="mailto:086r_@naver.com"
-                                        class="text-lg md:text-xl font-extrabold tracking-tight hover:text-[#310505] transition-colors break-all">
-                                        086r_@naver.com
-                                    </a>
-                                </div>
-
-                                <div class="pt-4 border-t border-white/10 space-y-1 text-sm text-slate-300 font-medium">
-                                    <p>이요한 청년 (포항성시화 청년홀리클럽 회장)</p>
-                                    <p class="text-xs text-slate-400">010-5522-5391</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
+            <div class="space-y-3 pt-2">
+              <div class="grid grid-cols-2 gap-2.5">
+                <a
+                  href="https://naver.me/xs3SkY60"
+                  target="_blank"
+                  rel="noopener"
+                  class="flex items-center justify-center gap-1.5 py-3.5 px-4 bg-emerald-50 text-emerald-700 text-xs md:text-sm font-bold rounded-xl hover:bg-emerald-100 transition-colors"
+                >
+                  <i data-lucide="navigation" class="w-4 h-4"></i> 네이버 지도
+                </a>
+                <a
+                  href="https://place.map.kakao.com/9514421"
+                  target="_blank"
+                  rel="noopener"
+                  class="flex items-center justify-center gap-1.5 py-3.5 px-4 bg-yellow-50 text-yellow-800 text-xs md:text-sm font-bold rounded-xl hover:bg-yellow-100 transition-colors"
+                >
+                  <i data-lucide="map-pin" class="w-4 h-4"></i> 카카오 맵
+                </a>
+              </div>
+              <button
+                type="button"
+                id="copyAddrBtn"
+                class="w-full py-3.5 px-4 bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-xs md:text-sm font-bold rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-sm"
+              >
+                <i data-lucide="copy" class="w-4 h-4"></i> 도로명 주소 복사하기
+              </button>
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
 
-        <!-- Footer -->
-        <footer class="text-center text-slate-400 text-[11px] space-y-1 pt-6 pb-4">
-            <p>© 2027 Rise Up Conference. All rights reserved.</p>
-            <p>포항성시화운동본부 청년홀리클럽</p>
-        </footer>
+      <!-- FAQ & Contact Section -->
+      <section
+        id="faq"
+        class="scroll-mt-24 relative w-screen left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] py-12 md:py-20 bg-white border-t border-slate-200/80"
+      >
+        <div class="max-w-7xl mx-auto px-6 md:px-12">
+          <div
+            class="grid grid-cols-1 lg:grid-cols-[7fr_5fr] gap-12 lg:gap-20 items-start"
+          >
+            <div class="space-y-6">
+              <div>
+                <h2 class="n-heading text-lg md:text-2xl">
+                  <span class="accent">FAQ</span>
+                  자주 묻는 질문
+                </h2>
+              </div>
 
+              <div id="faq-list" class="space-y-3"></div>
+            </div>
+
+            <div class="space-y-6 lg:sticky lg:top-28">
+              <div>
+                <h2 class="n-heading text-lg md:text-2xl">
+                  <span class="accent">CONTACT</span>
+                  문의
+                </h2>
+              </div>
+
+              <div
+                class="bg-[#6a0607] text-white p-8 md:p-10 shadow-xl space-y-6 relative overflow-hidden"
+              >
+                <p
+                  class="text-sm md:text-base font-bold text-slate-200 leading-relaxed"
+                >
+                  컨퍼런스 관련 문의는 아래로 연락주세요.
+                </p>
+
+                <div class="space-y-4 pt-2">
+                  <div>
+                    <span
+                      class="block text-[11px] font-bold text-white uppercase tracking-widest mb-1"
+                      >EMAIL INQUIRY</span
+                    >
+                    <a
+                      href="mailto:086r_@naver.com"
+                      class="text-lg md:text-xl font-extrabold tracking-tight hover:text-[#310505] transition-colors break-all"
+                    >
+                      086r_@naver.com
+                    </a>
+                  </div>
+
+                  <div
+                    class="pt-4 border-t border-white/10 space-y-1 text-sm text-slate-300 font-medium"
+                  >
+                    <p>이요한 청년 (포항성시화 청년홀리클럽 회장)</p>
+                    <p class="text-xs text-slate-400">010-5522-5391</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer
+        class="text-center text-slate-400 text-[11px] space-y-1 pt-6 pb-4"
+      >
+        <p>© 2027 Rise Up Conference. All rights reserved.</p>
+        <p>포항성시화운동본부 청년홀리클럽</p>
+      </footer>
     </main>
 
     <!-- 모바일 하단 고정 네비게이션 바 -->
     <nav
-        class="block md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-200/80 z-50 px-6 py-2 shadow-lg">
-        <div class="max-w-md mx-auto flex items-center justify-between">
-            <a href="#hero"
-                class="nav-item flex flex-col items-center gap-0.5 text-slate-500 hover:text-[#6a0607] transition-colors">
-                <i data-lucide="home" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium">홈</span>
-            </a>
-            <a href="#speakers"
-                class="nav-item flex flex-col items-center gap-0.5 text-slate-500 hover:text-[#6a0607] transition-colors">
-                <i data-lucide="info" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium">안내</span>
-            </a>
-            <a href="#program"
-                class="nav-item flex flex-col items-center gap-0.5 text-slate-500 hover:text-[#6a0607] transition-colors">
-                <i data-lucide="calendar-days" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium">일정</span>
-            </a>
+      class="block md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-200/80 z-50 px-6 py-2 shadow-lg"
+    >
+      <div class="max-w-md mx-auto flex items-center justify-between">
+        <a
+          href="#hero"
+          class="nav-item flex flex-col items-center gap-0.5 text-slate-500 hover:text-[#6a0607] transition-colors"
+        >
+          <i data-lucide="home" class="w-5 h-5"></i>
+          <span class="text-[10px] font-medium">홈</span>
+        </a>
+        <a
+          href="#speakers"
+          class="nav-item flex flex-col items-center gap-0.5 text-slate-500 hover:text-[#6a0607] transition-colors"
+        >
+          <i data-lucide="info" class="w-5 h-5"></i>
+          <span class="text-[10px] font-medium">안내</span>
+        </a>
+        <a
+          href="#program"
+          class="nav-item flex flex-col items-center gap-0.5 text-slate-500 hover:text-[#6a0607] transition-colors"
+        >
+          <i data-lucide="calendar-days" class="w-5 h-5"></i>
+          <span class="text-[10px] font-medium">일정</span>
+        </a>
 
-            <a href="#register"
-                class="nav-item flex flex-col items-center gap-0.5 text-slate-500 hover:text-[#6a0607] transition-colors">
-                <i data-lucide="edit-3" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium">등록</span>
-            </a>
-            <a href="#faq"
-                class="nav-item flex flex-col items-center gap-0.5 text-slate-500 hover:text-[#6a0607] transition-colors">
-                <i data-lucide="help-circle" class="w-5 h-5"></i>
-                <span class="text-[10px] font-medium">FAQ</span>
-            </a>
-        </div>
+        <a
+          href="#register"
+          class="nav-item flex flex-col items-center gap-0.5 text-slate-500 hover:text-[#6a0607] transition-colors"
+        >
+          <i data-lucide="edit-3" class="w-5 h-5"></i>
+          <span class="text-[10px] font-medium">등록</span>
+        </a>
+        <a
+          href="#faq"
+          class="nav-item flex flex-col items-center gap-0.5 text-slate-500 hover:text-[#6a0607] transition-colors"
+        >
+          <i data-lucide="help-circle" class="w-5 h-5"></i>
+          <span class="text-[10px] font-medium">FAQ</span>
+        </a>
+      </div>
     </nav>
 
     <div class="h-20"></div>
 
-    <div id="toast"
-        class="fixed top-16 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs px-4 py-2.5 rounded-full shadow-lg opacity-0 transition-opacity pointer-events-none z-50 flex items-center gap-2">
-        <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>
-        <span id="toastMsg">계좌번호가 복사되었습니다.</span>
+    <div
+      id="toast"
+      class="fixed top-16 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-xs px-4 py-2.5 rounded-full shadow-lg opacity-0 transition-opacity pointer-events-none z-50 flex items-center gap-2"
+    >
+      <i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i>
+      <span id="toastMsg">계좌번호가 복사되었습니다.</span>
     </div>
 
-    <div id="submitModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-5">
-        <div
-            class="flex min-h-[220px] w-72 max-w-full flex-col justify-between border border-slate-200 bg-white px-6 py-8 text-center shadow-xl">
-            <p id="submitModalMessage" class="whitespace-pre-line text-base font-medium leading-relaxed text-gray-800">
-            </p>
-            <button id="submitModalCloseBtn" type="button"
-                class="mt-4 w-full bg-[#6a0607] py-3 text-sm font-semibold text-white transition-colors hover:bg-[#310505] active:scale-[0.99]">
-                확인
-            </button>
-        </div>
+    <!-- 등록비 상세안내 이미지 팝업 -->
+    <div
+      id="feeGuideModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="feeGuideModalTitle"
+    >
+      <div class="relative inline-block max-w-[92vw] max-h-[90vh]">
+        <button
+          type="button"
+          id="closeFeeModalBtn"
+          aria-label="닫기"
+          class="absolute top-2 right-2 z-10 w-8 h-8 flex items-center justify-center bg-black/60 hover:bg-black/85 text-white text-sm font-bold transition-colors"
+        >
+          ✕
+        </button>
+        <img
+          src="./img/FeeGuide.png"
+          alt="2027 Rise Up Conference 회비 안내표"
+          class="block max-w-[92vw] max-h-[90vh] w-auto h-auto object-contain"
+        />
+      </div>
     </div>
-</body>
 
+    <div
+      id="submitModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 px-5"
+    >
+      <div
+        class="flex min-h-[220px] w-72 max-w-full flex-col justify-between border border-slate-200 bg-white px-6 py-8 text-center shadow-xl"
+      >
+        <p
+          id="submitModalMessage"
+          class="whitespace-pre-line text-base font-medium leading-relaxed text-gray-800"
+        ></p>
+        <button
+          id="submitModalCloseBtn"
+          type="button"
+          class="mt-4 w-full bg-[#6a0607] py-3 text-sm font-semibold text-white transition-colors hover:bg-[#310505] active:scale-[0.99]"
+        >
+          확인
+        </button>
+      </div>
+    </div>
+  </body>
 </html>
